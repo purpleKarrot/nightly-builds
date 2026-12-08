@@ -11,7 +11,6 @@ jobs:
   tests:
     strategy:
       fail-fast: false
-      max-parallel: 1
       matrix:
         include:
           - project: example
@@ -115,9 +114,6 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           repository: ${{ matrix.repository }}
-
-      - name: Setup CMake
-        uses: jwlawson/actions-setup-cmake@v2.2.0
 
       - name: Setup Go
         if: ${{ !matrix.generator }}
