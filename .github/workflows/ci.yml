@@ -101,6 +101,11 @@ jobs:
             build-name: Go coverage
             runs-on: ubuntu-26.04
 
+          - project: git-nostr
+            repository: purpleKarrot/git-nostr
+            build-name: Go coverage
+            runs-on: ubuntu-26.04
+
     name: ${{ matrix.project }} ${{ matrix.build-name }}
     runs-on: ${{ matrix.runs-on }}
     env: ${{ matrix.env || fromJSON('{}') }}
